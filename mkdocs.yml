@@ -1,4 +1,5 @@
 site_name: BrokerFlow AI Documentation
+use_directory_urls: false
 site_description: Multi-tenant lead management and follow-up automation for real estate brokers
 repo_url: https://github.com/shikhar-priyadarshi-vst-au4/BrokerFlowAI
 repo_name: BrokerFlowAI
