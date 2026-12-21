@@ -1,4 +1,4 @@
-# Architecture
+# Overview and ER diagram
 
 ```
 Browser ──▶ Next.js (RSC pages + route handlers) ──▶ Supabase Postgres (RLS)

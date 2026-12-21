@@ -1,0 +1,64 @@
+site_name: BrokerFlow AI Documentation
+site_description: Multi-tenant lead management and follow-up automation for real estate brokers
+repo_url: https://github.com/shikhar-priyadarshi-vst-au4/BrokerFlowAI
+repo_name: BrokerFlowAI
+edit_uri: edit/main/docs/
+site_url: https://shikhar-priyadarshi-vst-au4.github.io/BrokerFlowAI/
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle: { icon: material/weather-night, name: Switch to dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle: { icon: material/weather-sunny, name: Switch to light mode }
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.highlight: { anchor_linenums: true }
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Architecture:
+      - Overview and ER diagram: architecture/overview.md
+      - Tenancy and RLS: architecture/tenancy-and-rls.md
+      - Request flows: architecture/request-flows.md
+  - Database:
+      - Schema reference: database/schema.md
+      - Functions (RPCs): database/functions.md
+  - Backend:
+      - Domain logic: backend/domain-logic.md
+      - Services: backend/services.md
+      - AI layer: backend/ai-layer.md
+      - Automation and n8n: backend/automation.md
+  - API:
+      - Reference: api/reference.md
+  - Frontend:
+      - Pages and components: frontend/pages-and-components.md
+  - Operations:
+      - Deployment: operations/deployment.md
+      - Testing and KPIs: operations/testing.md
+      - Privacy and security: operations/privacy.md
+  - Project:
+      - Status and roadmap: project/status-and-roadmap.md

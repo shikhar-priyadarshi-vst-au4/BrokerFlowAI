@@ -6,7 +6,9 @@
 
 **Not covered:** route handlers and services against a real PostgREST/Supabase, UI rendering, Playwright journeys, live OpenAI/Gemini calls. Add Playwright once a Supabase instance (`supabase start`) is available in CI.
 
-## KPI calculations (Overview, all in `dashboard_stats`; agents' figures are limited to their leads by RLS)
+## KPI calculations
+
+All computed in `dashboard_stats`; agents' figures are limited to their own leads by RLS.
 | KPI | Definition |
 |---|---|
 | Total leads | Non-archived leads created in the selected period (workspace time zone) matching agent/source filters |

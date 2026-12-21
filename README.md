@@ -85,4 +85,4 @@ Run automation on a schedule: import `n8n/*.json` into n8n, set `BROKERFLOW_URL`
 
 ## Docs
 
-[Architecture and ER diagram](docs/architecture.md) · [API](docs/api.md) · [Privacy and security](docs/privacy-and-security.md) · [Testing and KPI definitions](docs/testing-and-kpis.md) · [Deployment](docs/deployment.md)
+Full documentation (MkDocs): `docs/` — run `pip install -r requirements-docs.txt && mkdocs serve`. Published at https://shikhar-priyadarshi-vst-au4.github.io/BrokerFlowAI/ once GitHub Pages is enabled (Settings → Pages → Source: GitHub Actions).
