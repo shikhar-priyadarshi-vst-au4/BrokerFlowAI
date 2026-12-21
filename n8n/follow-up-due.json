@@ -1,0 +1,114 @@
+{
+  "name": "BrokerFlow: Follow-up due",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/5 * * * *"
+            }
+          ]
+        }
+      },
+      "id": "trigger",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst body = JSON.stringify({ workflow: 'follow_up_due' });\nconst ts = Math.floor(Date.now() / 1000);\nconst sig = crypto.createHmac('sha256', $env.BROKERFLOW_WEBHOOK_SECRET).update(`${ts}.${body}`).digest('hex');\nreturn [{ json: { body, ts: String(ts), sig } }];"
+      },
+      "id": "sign",
+      "name": "Sign request (HMAC-SHA256)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BROKERFLOW_URL }}/api/automations/webhook",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-brokerflow-timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "x-brokerflow-signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
+        }
+      },
+      "id": "call",
+      "name": "Run workflow in BrokerFlow",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Sign request (HMAC-SHA256)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign request (HMAC-SHA256)": {
+      "main": [
+        [
+          {
+            "node": "Run workflow in BrokerFlow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "meta": {
+    "description": "Calls BrokerFlow's signed webhook to run 'follow_up_due'. BrokerFlow performs all database work under its own authorisation; n8n holds no database credentials. Set env BROKERFLOW_URL and BROKERFLOW_WEBHOOK_SECRET (same value as N8N_WEBHOOK_SECRET in the app)."
+  }
+}
