@@ -1,0 +1,8 @@
+# Netlify auto-detects Next.js and applies its Next.js runtime.
+# Set the environment variables from .env.example in Netlify: Site configuration -> Environment variables.
+# Never commit real values.
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
